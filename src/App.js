@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { connectWallet } from "./wallet";
 
 function App() {
+  const [walletAddress, setWalletAddress] = useState("");
+
+  const handleConnectWallet = async () => {
+    try {
+      const { signer } = await connectWallet();
+      const address = await signer.getAddress();
+      setWalletAddress(address);
+      console.log("Connected wallet:", address);
+    } catch (error) {
+      console.error("Wallet connection failed:", error);
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
+    <div style={{ padding: "2rem", fontFamily: "Arial" }}>
+      <h1>Trust Swap DEX</h1>
+      <button
+        onClick={handleConnectWallet}
+        style={{ padding: "0.5rem 1rem", fontSize: "16px", cursor: "pointer" }}
+      >
+        Connect Wallet
+      </button>
+
+      {walletAddress && (
+        <p style={{ marginTop: "1rem" }}>
+          Connected Address: {walletAddress}
         </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      )}
     </div>
   );
 }
 
-export default App;
+export default App; // ✅ Default export required
+
+
+
